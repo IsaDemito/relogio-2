@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relógio Analógico</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #6494ed; /* fundo azul */
+    }
+
+    .clock {
+        width: 300px;
+        height: 300px;
+        background: white;  /* dentro branco */
+        border: 8px solid black;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    /* centro */
+    .center {
+        width: 16px;
+        height: 16px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+    }
+
+    /* ponteiros */
+    .hand {
+        position: absolute;
+        width: 6px;
+        height: 40%;
+        background: black;
+        top: 50%;
+        left: 50%;
+        transform-origin: 50% 100%; /* CENTRALIZADO */
+        transform: rotate(0deg);
+        border-radius: 4px;
+    }
+
+    .minute {
+        height: 45%;
+    }
+
+    .second {
+        height: 48%;
+        background: red;
+    }
+
+    /* marcações */
+    .mark {
+        position: absolute;
+        width: 4px;
+        height: 16px;
+        background: black;
+        left: 50%;
+        top: 0;
+        transform-origin: center 150px;
+    }
+</style>
+</head>
+<body>
+
+<div class="clock">
+    <div class="center"></div>
+
+    <div id="hour" class="hand"></div>
+    <div id="minute" class="hand minute"></div>
+    <div id="second" class="hand second"></div>
+</div>
+
+<script>
+    const clock = document.querySelector('.clock');
+
+    // marcações das horas
+    for (let i = 0; i < 12; i++) {
+        const mark = document.createElement('div');
+        mark.className = 'mark';
+        mark.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
+        clock.appendChild(mark);
+    }
+
+    const hourHand = document.getElementById("hour");
+    const minuteHand = document.getElementById("minute");
+    const secondHand = document.getElementById("second");
+
+    function updateClock() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        const hourDeg = (h % 12) * 30 + m * 0.5;
+        const minuteDeg = m * 6;
+        const secondDeg = s * 6;
+
+        hourHand.style.transform = `translate(-50%, -100%) rotate(${hourDeg}deg)`;
+        minuteHand.style.transform = `translate(-50%, -100%) rotate(${minuteDeg}deg)`;
+        secondHand.style.transform = `translate(-50%, -100%) rotate(${secondDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
+
